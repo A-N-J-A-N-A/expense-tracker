@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <h1 class="navbar-title">Expense Tracker</h1>
+        <ul class="navbar-links">
+            <li><a href="#add-expense">Add Expense</a></li>
+            <li><a href="#filters">Filters</a></li>
+            <li><a href="#all-expenses">All Expenses</a></li>
+            <li><a href="#budget">Budget</a></li>
+            <li><a href="#category-totals">Category Totals</a></li>
+            <li><a href="#monthly-totals">Monthly Totals</a></li>
+            <li><a href="#charts">Charts</a></li>
+            <li><a href="#date-range">Date Range Search</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ADD EXPENSE -->
+<section class="card" id="add-expense">
+    <h2>Add / Update Expense</h2>
+    <div class="form-row">
+        <select id="category" placeholder="Category">
+            <option value="" disabled selected>Select Category</option>
+            <option value="other">Other</option>
+        </select>
+        <input id="customCategory" type="text" placeholder="Enter category" style="display: none;">
+        <input id="amount" type="number" placeholder="Amount">
+        <input id="date" type="date">
+        <button id="addBtn">Add Expense</button>
+    </div>
+</section>
+
+<!-- FILTERS -->
+<section class="card" id="filters">
+    <h2>Filters</h2>
+
+    <div id="categoryFilters" class="checkbox-group"></div>
+
+    <select id="sortSelect">
+        <option value="">Sort By</option>
+        <option value="dateAsc">Date ↑</option>
+        <option value="dateDesc">Date ↓</option>
+        <option value="amountAsc">Amount ↑</option>
+        <option value="amountDesc">Amount ↓</option>
+    </select>
+</section>
+
+<!-- ALL EXPENSES -->
+<section class="card" id="all-expenses">
+    <h2>All Expenses</h2>
+    <table id="expenseTable">
+        <thead>
+        <tr>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</section>
+
+<!-- Total + Budget --> 
+<section class="card" id="budget"> 
+    <div id="total-expenses"> 
+        <h3>Total Expenses: <span id="totalAmount">0</span></h3> 
+        <!-- <button onclick="loadTotalExpenses()">Refresh Total</button>  -->
+    </div> 
+    <div id="budget-status"> 
+        <h3>Monthly Budget Status</h3> 
+        <p id="budgetInfo"></p> 
+        <ul id="budgetCategories"></ul> 
+        <button onclick="loadBudgetStatus()">Check Budget</button> 
+    </div> 
+</section>
+
+<!-- CATEGORY TOTALS -->
+<section class="card" id="category-totals">
+    <h2>Category-wise Totals</h2>
+    <table id="categoryTable">
+        <thead>
+        <tr>
+            <th>Category</th>
+            <th>Total</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</section>
+
+<!-- MONTHLY TOTALS -->
+<section class="card" id="monthly-totals">
+    <h2>Monthly Totals</h2>
+    <table id="monthlyTable">
+        <thead>
+        <tr>
+            <th>Month</th>
+            <th>Total</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</section>
+
+<!-- CHARTS -->
+<section class="card" id="charts">
+    <h2>Expense Charts</h2>
+    <div class="chart-container">
+        <canvas id="categoryChart"></canvas>
+        <canvas id="monthlyChart"></canvas>
+    </div>
+</section>
+
+<!-- DATE RANGE SEARCH -->
+<section class="card" id="date-range">
+    <h2>Search Expenses by Date Range</h2>
+
+    <div class="form-row">
+        <input type="date" id="startDate">
+        <input type="date" id="endDate">
+        <button id="rangeBtn">Search</button>
+    </div>
+
+    <table id="rangeTable">
+        <thead>
+        <tr>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Date</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

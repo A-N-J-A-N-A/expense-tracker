@@ -1,0 +1,22 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node modules
+node_modules/
+
+# Build folders
+target/
+dist/
+build/
+
+# Env files
+.env
